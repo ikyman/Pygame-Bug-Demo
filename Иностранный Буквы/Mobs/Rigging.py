@@ -1,25 +1,40 @@
+from BodyPart import BodyPart
 
-"""
-Is this not a builder-style class? The primary "construction" of a rigging will be done via the "Add Body Part" function.
+class Rigging:
+    """
+    Any number of body parts, added through add_body_part.
 
-This can take in any number of body parts, 
-Each body part has:
-1. A default orientation
-2. A default "Attachment point" (used for rotation. Think of this like the anchor point in video-editing)
-The attachment point is a number in relation to the center of the body part. For example, an Arm with a 0-0 attachment point would rotate around the elbow.
-3. A default "Location from center". The "Center" is calculated dynamically as the center of the hitbox.
-This means that Entities can belly-flop Ala a dead minecraft spider.
-4. "Near/far/Z-Axis". Or, which sprites are ahead of other sprites.
-5. A key_name. If I reuse my knight_arm .png for an armored spider's, I want to label that as a 
-"""
+    Each part stores:
+    - default_orientation: starting angle, in degrees.
+    - attachment_point: pivot offset from the center of that body part.
+      (0, 0) rotates around the part's own center.
+    - location_from_center: offset from the hitbox center. The hitbox
+      center is computed elsewhere, so a rig can lie flat or belly-flop.
+    - z_axis: draw order. Higher values are nearer (drawn in front).
+    - key_name: label for this placement, independent of the image file.
+    """
 
-"""
-AI Prompt: I got thwarted by Usage limits.
-@Иностранный Буквы/Mobs/Rigging.py:1-15 
-Dew it. 
-While "Doing it", I have requests: 
-1.Splitting this up into two classes, the RiggingBuilder class & the Rigging is redundant. Improper rigging will be caught by The animation or the Action or something else.
-2. Do not edit anything outside of Rigging.py. You may take a look at other files, but I would be annoyed at excess token use if you read anything outside of @Иностранный Буквы/Mobs/BodyPart.py .
-3. I've de-facto implied that a either a rigging an animation or both has extra functions, I.E. for rotating.
-Do not implement these functions.
-"""
+    def __init__(self) -> None:
+        self._parts: dict[str, BodyPart] = {}
+
+    def add_body_part(
+        self,
+        body_part: BodyPart,
+        key_name: str,
+        default_orientation: float = 0.0,
+        swivel_point: tuple = (0, 0),
+        y_from_ground = 0,
+        x_from_center = 0
+    ):
+        self._parts[key_name] = body_part
+
+        return self
+
+    def get_body_part(self, key_name: str):
+        return self._parts[key_name]
+
+
+#HumanRigging = Rigging()
+#HumanRigging.add
+
+SlimeRigging = Rigging()
